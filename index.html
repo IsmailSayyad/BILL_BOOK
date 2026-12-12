@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111827">
+<title>Dukaan Billing Pro – Premium Edition</title>
+<style>
+:root{--bg:#f3f5f9;--panel:#fff;--ink:#172033;--muted:#718096;--line:#e7ebf2;--primary:#2563eb;--dark:#111827;--green:#159766;--red:#dc4545;--amber:#d58a13;--radius:16px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--primary);color:white;font-weight:650}button.secondary{background:#edf2ff;color:#2455bb}button.ghost{background:#f1f3f7;color:#344054}button.danger{background:#fff0f0;color:#c52f2f}button.small{padding:7px 10px;font-size:12px}
+.app{display:flex;min-height:100vh}.sidebar{width:245px;background:var(--dark);color:#e5e7eb;padding:22px 14px;flex-shrink:0}.brand{font-size:18px;font-weight:800;padding:5px 10px 22px}.brand span{color:#60a5fa}.navlabel{color:#8792a5;font-size:10px;font-weight:800;letter-spacing:1.4px;padding:15px 10px 7px}.nav button{width:100%;text-align:left;background:transparent;color:#cbd5e1;padding:11px 12px;margin:2px 0;font-weight:550}.nav button.active,.nav button:hover{background:#25334a;color:white}.nav button b{display:inline-block;width:25px;font-size:16px}.sidefoot{margin:25px 8px 0;padding-top:15px;border-top:1px solid #344054;color:#9ca3af;font-size:11px}
+.main{flex:1;min-width:0}.top{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:5}.top h1{font-size:19px;margin:0}.topright{display:flex;align-items:center;gap:10px}.pill{font-size:11px;padding:6px 10px;border-radius:30px;background:#e9f8f0;color:#137a50;font-weight:700}.pill.off{background:#fff5df;color:#9a6500}.content{padding:26px;max-width:1400px;margin:auto}.page{display:none}.page.active{display:block}.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.heading h2{margin:0;font-size:21px}.sub{color:var(--muted);margin-top:4px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 2px 8px #16213a05}.metric .label{color:var(--muted);font-size:12px}.metric .value{font-size:25px;font-weight:800;margin:7px 0 2px}.metric .hint{font-size:11px;color:var(--muted)}.two{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-top:16px}.card h3{margin:0 0 14px;font-size:15px}.empty{padding:30px;text-align:center;color:var(--muted)}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:12px}th{color:var(--muted);font-weight:700;background:#fafbfc}td strong{font-size:13px}.tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#edf2ff;color:#315ab2;font-size:10px;font-weight:700}.tag.green{background:#e8f7ef;color:#168052}.tag.red{background:#fff0f0;color:#c43c3c}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:#566174;font-weight:700}.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid #dce2eb;border-radius:10px;background:white;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:#7aa5ff;box-shadow:0 0 0 3px #2563eb15}.items-list{display:grid;gap:9px;margin:4px 0 10px}.item-row{display:grid;grid-template-columns:2fr .7fr 1fr 1fr auto;gap:8px;align-items:end;padding:10px;background:#f8faff;border:1px solid var(--line);border-radius:12px}.item-row input{width:100%;min-width:0;padding:10px;border:1px solid #dce2eb;border-radius:9px;background:#fff}.item-row label{display:block;font-size:11px;color:#566174;font-weight:700;margin:0 0 4px}.item-row button{padding:8px 10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.notice{padding:12px 14px;border-radius:12px;background:#eff6ff;color:#3156a4;font-size:12px;margin-bottom:15px}.warning{background:#fff7e8;color:#8a5b08}.scannerbox{background:#101827;border-radius:14px;min-height:210px;display:grid;place-items:center;color:#dbeafe;overflow:hidden;position:relative}.scannerbox video{width:100%;max-height:310px;object-fit:cover}.scaninner{text-align:center;padding:25px}.scaninner .ico{font-size:40px}.split{display:grid;grid-template-columns:1fr 1fr;gap:15px}.muted{color:var(--muted)}.right{text-align:right}.profit{color:var(--green)}.loss{color:var(--red)}.shoprow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.staffperms{display:flex;gap:12px;flex-wrap:wrap}.staffperms label{font-size:12px;color:#536074}.toast{position:fixed;bottom:20px;right:20px;background:#152238;color:#fff;padding:12px 17px;border-radius:11px;box-shadow:0 8px 30px #0003;z-index:20;display:none}.footnote{font-size:11px;color:var(--muted);margin-top:15px}
+.search-bar{width:100%;padding:11px 14px;border:1px solid #dce2eb;border-radius:10px;background:#f8faff;color:var(--ink);margin-bottom:14px;outline:none;transition:0.2s}.search-bar:focus{background:#fff;border-color:#2563eb;box-shadow:0 0 0 3px #2563eb15}
+.modal{position:fixed;inset:0;background:#11182780;display:none;place-items:center;padding:16px;z-index:30}.modal.open{display:grid}.modalbox{background:#fff;border-radius:16px;max-width:600px;width:100%;padding:20px;max-height:90vh;overflow:auto}
+@media(max-width:900px){.sidebar{width:205px}.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media(max-width:650px){.item-row{grid-template-columns:1fr 1fr}.item-row .item-name{grid-column:1/-1}.app{display:block}.sidebar{width:100%;padding:12px}.brand{padding:4px 8px 10px}.nav{display:flex;overflow:auto;gap:4px}.navlabel,.sidefoot{display:none}.nav button{white-space:nowrap;width:auto;padding:9px 11px}.nav button b{width:auto;margin-right:5px}.top{height:60px;padding:0 14px}.top h1{font-size:16px}.content{padding:16px 12px}.grid{gap:9px}.card{padding:14px}.metric .value{font-size:21px}.heading{align-items:flex-start;flex-direction:column}.formgrid,.split{grid-template-columns:1fr}.topright .pill{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">Dukaan <span>Billing Pro</span><div style="font-size:10px;color:#9ca3af;font-weight:600;letter-spacing:1.5px;margin-top:3px">PREMIUM EDITION</div></div>
+  <div class="navlabel">WORKSPACE</div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard"><b>⌂</b> Dashboard</button>
+    <button data-page="products"><b>▧</b> Create Product</button>
+<button data-page="billing"><b>▤</b> Sale Billing</button>
+    <button data-page="purchase"><b>＋</b> Purchase Billing</button>
+    <button data-page="savedSales"><b>▤</b> Saved Sale</button>
+    <button data-page="savedPurchases"><b>▣</b> Saved Purchase</button>
+    <button data-page="khata"><b>◷</b> Khata Management</button>
+    <button data-page="customerLedger"><b>▤</b> Customer Ledger</button>
+    <button data-page="partyLedger"><b>▣</b> Party Ledger</button>
+    <button data-page="productLedger"><b>▦</b> Product Ledger</button>
+    <button data-page="scanner"><b>▦</b> Barcode Scanner</button>
+    <button data-page="profit"><b>↗</b> Profit & Loss</button>
+    <button data-page="staff"><b>♙</b> Staff Management</button>
+    <button data-page="shops"><b>▣</b> Multi-Shop</button>
+  </nav>
+  <div class="sidefoot">Offline-first workspace<br>Version 1.0 · Local data mode</div>
+</aside>
+<main class="main">
+<header class="top"><h1 id="pageTitle">Dashboard</h1><div class="topright"><span class="pill" id="netState">● Online</span><span class="pill" id="shopBadge">Main Shop</span></div></header>
+<div class="content">
+
+<!-- DASHBOARD -->
+<section class="page active" id="dashboard">
+ <div class="heading"><div><h2>Business Overview</h2><div class="sub">Aaj ka dukaan ka hisaab ek jagah</div></div><button class="secondary" onclick="exportData()">⬇ Backup Export</button></div>
+ <div class="grid">
+  <div class="card metric"><div class="label">Total Sales</div><div class="value" id="mSales">₹0</div><div class="hint">Saved bills</div></div>
+  <div class="card metric"><div class="label">Khata Due</div><div class="value" id="mDue">₹0</div><div class="hint">Customer pending</div></div>
+  <div class="card metric"><div class="label">Expenses</div><div class="value" id="mExp">₹0</div><div class="hint">Recorded expenses</div></div>
+  <div class="card metric"><div class="label">Estimated Profit</div><div class="value" id="mProfit">₹0</div><div class="hint">Sales less cost & expenses</div></div>
+ </div>
+ <div class="two">
+  <div class="card">
+   <h3>Recent Bills</h3>
+   <div class="tablewrap">
+    <table><thead><tr><th>Bill</th><th>Customer</th><th>Date</th><th>Total</th><th>Actions</th></tr></thead><tbody id="recentBillsBody"></tbody></table>
+   </div>
+  </div>
+  <div class="card">
+   <h3>Quick Actions</h3>
+   <div class="actions" style="margin-top:0">
+    <button onclick="goPage('billing')">＋ Create Bill</button>
+    <button class="secondary" onclick="goPage('khata')">＋ Add Khata Entry</button>
+    <button class="ghost" onclick="goPage('profit')">View Reports</button>
+    <button class="ghost" onclick="goPage('scanner')">Open Scanner</button>
+   </div>
+   <div class="footnote">Your entries are stored on this device. Export a backup regularly. Cloud sync is not connected in this standalone file.</div>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="products"><div class="heading"><div><h2>Create Product</h2><div class="sub">Product master</div></div></div><div class="two">
+<div class="card"><h3 id="productFormTitle">Product Details</h3><input type="hidden" id="editProductId"><div class="formgrid">
+<div class="field full"><label>Product Name *</label><input id="prName"></div>
+<div class="field"><label>Purchase Price</label><input type="number" id="prPurchase" value="0"></div>
+<div class="field"><label>Selling Price</label><input type="number" id="prSelling" value="0"></div>
+<div class="field"><label>MRP (₹)</label><input type="number" id="prMrp" value="0"></div>
+<div class="field"><label>Discount</label><input type="number" id="prDiscount" value="0"></div>
+<div class="field"><label>Tax Type</label><select id="prTaxType" onchange="toggleProductGST()"><option>Non-GST</option><option>GST</option></select></div>
+<div class="field" id="prGstWrap" style="display:none"><label>GST Rate</label><select id="prGst"><option>0</option><option>5</option><option>12</option><option>18</option><option>28</option></select></div>
+<div class="field full"><label>Barcode (optional; auto-generated if blank)</label><input id="prBarcode"></div></div>
+<div class="actions"><button onclick="saveProduct()">Save Product</button><button class="ghost" onclick="resetProductForm()">Clear</button></div></div>
+<div class="card"><h3>Saved Products</h3><input class="search-bar" id="productSearch" oninput="renderProducts()" placeholder="Search product or barcode"><div class="tablewrap"><table><thead><tr><th>Name</th><th>Purchase</th><th>Selling</th><th>MRP</th><th>Discount</th><th>Tax</th><th>Barcode</th><th>Action</th></tr></thead><tbody id="productsBody"></tbody></table></div></div></div></section>
+<!-- SALE BILLING -->
+<section class="page" id="billing">
+ <div class="heading"><div><h2>Sale Billing</h2><div class="sub">Customer sale bill banao, save karo aur WhatsApp par bhejo</div></div></div>
+ <div class="card">
+  <div class="notice">Bill save karne ke baad WhatsApp share button customer ke number ke saath message kholega. WhatsApp send aapko khud confirm karna hoga.</div>
+  <div class="formgrid">
+   <div class="field"><label>Customer Name</label><input id="sCust" list="customerOptions" placeholder="Naam likhein — purane customers yahan dikhenge" autocomplete="off" oninput="suggestCustomer(this.value)" onchange="suggestCustomer(this.value)"><datalist id="customerOptions"></datalist></div>
+   <div class="field"><label>WhatsApp Mobile (with country code)</label><input id="sMob" placeholder="e.g. 919876543210"></div>
+  </div>
+  <div style="margin:14px 0 6px;font-weight:700;font-size:12px;color:#566174">Products (jitne chahein add karein)</div>
+  <div class="items-list" id="saleItems"></div>
+  <button type="button" class="secondary small" onclick="addItemRow('saleItems')">＋ Add Another Product</button>
+  <div style="font-size:18px;font-weight:800;margin:14px 0">Total: <span id="sTotal">₹0.00</span></div><div id="sBreakdown" class="sub" style="margin-top:-8px"></div>
+  <div class="formgrid">
+   <div class="field"><label>Discount (₹)</label><input type="number" id="sDisc" value="0" oninput="calcSale()"></div>
+   <div class="field"><label>Bill Type</label><select id="sType" onchange="toggleBillGST(this.id);calcSale()"><option value="Non-GST">Non-GST Bill</option><option value="GST">GST Bill</option></select></div>
+   <div class="field"><label>GST Rate</label><select id="sGst" onchange="calcSale()"><option value="0">0%</option><option value="5">5%</option><option value="12">12%</option><option value="18">18%</option><option value="28">28%</option></select></div>
+   <div class="field" id="sGstinWrap" style="display:none"><label>Customer GSTIN</label><input id="sGstin"></div><div class="field"><label>Payment Status</label><select id="sStatus"><option value="Paid">Paid</option><option value="Khata / Udhaar">Khata / Udhaar</option></select></div>
+  </div>
+  <div class="actions">
+   <button onclick="saveSale(false)">Save Sale Bill</button>
+   <button class="secondary" onclick="saveSale(true)">Save & WhatsApp</button>
+   <button class="ghost" onclick="resetSaleForm()">Clear</button>
+  </div>
+ </div>
+</section>
+
+<!-- PURCHASE BILLING -->
+<section class="page" id="purchase">
+ <div class="heading"><div><h2>Purchase Billing</h2><div class="sub">Supplier se kharidi ka bill record karein</div></div></div>
+ <div class="card">
+  <div class="formgrid">
+   <div class="field"><label>Supplier Name</label><input id="pSupp" placeholder="e.g. Mahavir Traders"></div>
+   <div class="field"><label>Supplier Mobile / WhatsApp</label><input id="pMob" placeholder="e.g. 919876543210"></div>
+  </div>
+  <div style="margin:14px 0 6px;font-weight:700;font-size:12px;color:#566174">Products (jitne chahein add karein)</div>
+  <div class="items-list" id="purchaseItems"></div>
+  <button type="button" class="secondary small" onclick="addItemRow('purchaseItems')">＋ Add Another Product</button>
+  <div style="font-size:18px;font-weight:800;margin:14px 0">Total: <span id="pTotal">₹0.00</span></div><div id="pBreakdown" class="sub" style="margin-top:-8px"></div>
+  <div class="formgrid">
+   <div class="field"><label>Extra Charges (₹)</label><input type="number" id="pExtra" value="0" oninput="calcPurchase()"></div>
+   <div class="field"><label>Discount (₹)</label><input type="number" id="pDisc" value="0" oninput="calcPurchase()"></div>
+   <div class="field"><label>Bill Type</label><select id="pType" onchange="toggleBillGST(this.id);calcPurchase()"><option value="Non-GST">Non-GST Bill</option><option value="GST">GST Bill</option></select></div>
+   <div class="field"><label>GST Rate</label><select id="pGst" onchange="calcPurchase()"><option value="0">0%</option><option value="5">5%</option><option value="12">12%</option><option value="18">18%</option><option value="28">28%</option></select></div>
+   <div class="field" id="pGstinWrap" style="display:none"><label>Supplier GSTIN</label><input id="pGstin"></div><div class="field"><label>Payment Status</label><select id="pStatus"><option value="Paid">Paid</option><option value="Pending / Payable">Pending / Payable</option></select></div>
+  </div>
+  <div class="actions">
+   <button onclick="savePurchase(false)">Save Purchase Bill</button>
+   <button class="secondary" onclick="savePurchase(true)">Save & WhatsApp</button>
+   <button class="ghost" onclick="resetPurchaseForm()">Clear</button>
+  </div>
+ </div>
+</section>
+
+<!-- SAVED SALE -->
+<section class="page" id="savedSales">
+ <div class="heading"><div><h2>Saved Sale Bills</h2><div class="sub">Saved customer sales – edit, view, print ya WhatsApp share</div></div><button onclick="goPage('billing')">＋ New Sale</button></div>
+ <div class="card">
+  <input type="text" class="search-bar" id="searchSavedSales" oninput="renderSavedSales()" placeholder="🔍 Search by Bill No., Customer Name, Product, ya Status...">
+  <div class="tablewrap">
+   <table><thead><tr><th>Bill No.</th><th>Customer</th><th>Product</th><th>Date</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead><tbody id="savedSalesBody"></tbody></table>
+  </div>
+ </div>
+</section>
+
+<!-- SAVED PURCHASE -->
+<section class="page" id="savedPurchases">
+ <div class="heading"><div><h2>Saved Purchase Bills</h2><div class="sub">Saved supplier purchases – edit, view, print ya WhatsApp share</div></div><button onclick="goPage('purchase')">＋ New Purchase</button></div>
+ <div class="card">
+  <input type="text" class="search-bar" id="searchSavedPurchases" oninput="renderSavedPurchases()" placeholder="🔍 Search by Bill No., Supplier Name, Product, ya Status...">
+  <div class="tablewrap">
+   <table><thead><tr><th>Bill No.</th><th>Supplier</th><th>Product</th><th>Date</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead><tbody id="savedPurchasesBody"></tbody></table>
+  </div>
+ </div>
+</section>
+
+<!-- KHATA MANAGEMENT -->
+<section class="page" id="khata">
+ <div class="heading"><div><h2>Khata Management</h2><div class="sub">Customer udhaar, jama aur baki balance</div></div></div>
+ <div class="grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:16px">
+  <div class="card metric"><div class="label">Total Receivable</div><div class="value" id="kTotal">₹0</div></div>
+  <div class="card metric"><div class="label">Customers</div><div class="value" id="kCount">0</div></div>
+ </div>
+ <div class="two">
+  <div class="card">
+   <h3>Add Khata Entry</h3>
+   <div class="formgrid">
+    <div class="field"><label>Customer Name</label><input id="kName"></div>
+    <div class="field"><label>Mobile</label><input id="kMob"></div>
+    <div class="field"><label>Entry Type</label><select id="kType"><option value="udhaar">Udhaar diya (balance badhega)</option><option value="jama">Payment mila (balance ghatega)</option></select></div>
+    <div class="field"><label>Amount (₹)</label><input type="number" id="kAmt"></div>
+    <div class="field full"><label>Note</label><input id="kNote" placeholder="Optional note"></div>
+   </div>
+   <div class="actions"><button onclick="saveKhata()">Save Entry</button></div>
+  </div>
+  <div class="card">
+   <h3>Customer Ledger</h3>
+   <div class="tablewrap">
+    <table><thead><tr><th>Customer</th><th>Mobile</th><th>Balance Due</th><th>Entries</th><th>Action</th></tr></thead><tbody id="khataBody"></tbody></table>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- CUSTOMER LEDGER -->
+<section class="page" id="customerLedger">
+ <div class="heading"><div><h2>Customer Ledger</h2><div class="sub">Har customer ke bill, payment received aur outstanding ka alag hisaab</div></div></div>
+ <div class="card">
+  <h3>Customers</h3>
+  <input type="text" class="search-bar" id="searchCustomerLedger" oninput="renderCustomerLedger()" placeholder="🔍 Search Customer Name ya Mobile Number...">
+  <div class="tablewrap">
+   <table><thead><tr><th>Customer Name</th><th>Mobile</th><th>Total Bills</th><th>Payment Received</th><th>Outstanding</th><th>Action</th></tr></thead><tbody id="custLedgerBody"></tbody></table>
+  </div>
+ </div>
+ <div class="card" id="custDetailCard" style="display:none;margin-top:16px">
+  <div class="heading" style="margin-bottom:10px"><div><h3 style="margin:0">Customer Details</h3><div class="sub">Bill-wise ledger statement</div></div><button class="ghost small" onclick="document.getElementById('custDetailCard').style.display='none'">Close</button></div>
+  <div class="tablewrap">
+   <table><thead><tr><th>Customer Name</th><th>Bill Number</th><th>Bill Date</th><th>Payment Received</th><th>Outstanding</th><th>Actions</th></tr></thead><tbody id="custDetailBody"></tbody></table>
+  </div>
+ </div>
+</section>
+
+<!-- PARTY LEDGER -->
+<section class="page" id="partyLedger">
+ <div class="heading"><div><h2>Party Ledger</h2><div class="sub">Supplier / party purchase bills, payment received and outstanding</div></div></div>
+ <div class="card">
+  <h3>Parties / Suppliers</h3>
+  <input type="text" class="search-bar" id="searchPartyLedger" oninput="renderPartyLedger()" placeholder="🔍 Search Party / Supplier Name ya Mobile Number...">
+  <div class="tablewrap">
+   <table><thead><tr><th>Party Name</th><th>Mobile</th><th>Total Bills</th><th>Payment Received</th><th>Outstanding</th><th>Action</th></tr></thead><tbody id="partyLedgerBody"></tbody></table>
+  </div>
+ </div>
+ <div class="card" id="partyDetailCard" style="display:none;margin-top:16px">
+  <div class="heading" style="margin-bottom:10px"><div><h3 style="margin:0">Party Details</h3><div class="sub">Bill-wise party statement</div></div><button class="ghost small" onclick="document.getElementById('partyDetailCard').style.display='none'">Close</button></div>
+  <div class="tablewrap">
+   <table><thead><tr><th>Party Name</th><th>Bill Number</th><th>Bill Date</th><th>Payment Received</th><th>Outstanding</th><th>Actions</th></tr></thead><tbody id="partyDetailBody"></tbody></table>
+  </div>
+ </div>
+</section>
+
+<!-- PRODUCT LEDGER -->
+<section class="page" id="productLedger">
+ <div class="heading"><div><h2>Product Ledger</h2><div class="sub">Product search karein aur purchase history aur available stock dekhein</div></div></div>
+ <div class="card">
+  <input type="text" class="search-bar" id="searchProductLedger" oninput="renderProductLedger()" placeholder="🔍 Product name ya barcode se search karein...">
+  <div id="productLedgerSummary" class="notice">Product search karne par uski purchase aur sale ki poori history yahan dikhegi.</div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:16px">
+   <div class="card metric"><div class="label">Total Purchased</div><div class="value" id="plBought">0</div></div>
+   <div class="card metric"><div class="label">Total Sold</div><div class="value" id="plSold">0</div></div>
+   <div class="card metric"><div class="label">Available Stock</div><div class="value" id="plStock">0</div></div>
+  </div>
+  <h3>Purchase Details</h3>
+  <div class="tablewrap">
+   <table><thead><tr><th>Type</th><th>Product</th><th>Purchase Party</th><th>Customer</th><th>Bill Number</th><th>Date</th><th>Quantity</th><th>Rate</th></tr></thead><tbody id="productLedgerBody"></tbody></table>
+  </div>
+ </div>
+</section>
+
+<!-- BARCODE SCANNER -->
+<section class="page" id="scanner">
+ <div class="heading"><div><h2>Barcode Scanner</h2><div class="sub">Camera se barcode scan karein ya code manually enter karein</div></div></div>
+ <div class="two">
+  <div class="card">
+   <div class="scannerbox" id="scannerBox"><div class="scaninner"><div class="ico">▦</div><strong>Camera Scanner</strong><div class="muted">Camera permission allow karein</div></div></div>
+   <div class="actions"><button onclick="startScanner()">Start Camera</button><button class="ghost" onclick="stopScanner()">Stop</button></div>
+   <div class="footnote">Camera scanning requires HTTPS or localhost and browser support for BarcodeDetector. Manual barcode lookup works in this file.</div>
+  </div>
+  <div class="card">
+   <h3>Find Product by Barcode</h3>
+   <div class="field"><label>Barcode Number</label><input id="findBarcodeInput" placeholder="Enter barcode"></div>
+   <div class="actions"><button onclick="findBarcode()">Find Product</button></div>
+   <div id="barcodeResult" class="notice" style="margin-top:12px">Scan result yahan dikhega.</div>
+   <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+   <h3>Register Product Barcode</h3>
+   <div class="formgrid">
+    <div class="field"><label>Product Name</label><input id="regProdName"></div>
+    <div class="field"><label>Barcode</label><input id="regProdCode"></div>
+    <div class="field full"><label>Selling Price (₹)</label><input type="number" id="regProdPrice"></div>
+   </div>
+   <div class="actions"><button class="secondary" onclick="registerBarcode()">Save Product</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- PROFIT & LOSS -->
+<section class="page" id="profit">
+ <div class="heading"><div><h2>Profit & Loss</h2><div class="sub">Sales, product cost aur expenses ka summary</div></div><button onclick="addExpensePrompt()">＋ Add Expense</button></div>
+ <div class="grid">
+  <div class="card metric"><div class="label">Revenue</div><div class="value" id="plRev">₹0</div></div>
+  <div class="card metric"><div class="label">Cost of Goods</div><div class="value" id="plCost">₹0</div></div>
+  <div class="card metric"><div class="label">Expenses</div><div class="value" id="plExp">₹0</div></div>
+  <div class="card metric"><div class="label">Net Profit / Loss</div><div class="value" id="plNet">₹0</div></div>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <h3>Expense Register</h3>
+  <div class="tablewrap">
+   <table><thead><tr><th>Date</th><th>Expense</th><th>Amount</th><th>Action</th></tr></thead><tbody id="expenseBody"></tbody></table>
+  </div>
+  <div class="footnote">Profit estimate tabhi accurate hoga jab har bill mein cost price sahi enter kiya ho. Tax, returns, inventory valuation aur accounting adjustments abhi include nahi hain.</div>
+ </div>
+</section>
+
+<!-- STAFF MANAGEMENT -->
+<section class="page" id="staff">
+ <div class="heading"><div><h2>Staff Management</h2><div class="sub">Staff profiles aur module-wise permissions</div></div></div>
+ <div class="notice warning">Is standalone version mein staff permissions local demo settings hain; secure login/authentication ya remote access enabled nahi hai. Production ke liye server-side role checks zaroori hain.</div>
+ <div class="two">
+  <div class="card">
+   <h3>Add Staff Member</h3>
+   <div class="formgrid">
+    <div class="field"><label>Staff Name</label><input id="stName"></div>
+    <div class="field"><label>Mobile / User ID</label><input id="stId"></div>
+    <div class="field"><label>Role</label><select id="stRole"><option>Cashier</option><option>Manager</option><option>Stock Manager</option></select></div>
+    <div class="field"><label>Temporary PIN (demo only)</label><input id="stPin"></div>
+    <div class="field full"><label>Permissions</label>
+     <div class="staffperms">
+      <label><input type="checkbox" class="stPerm" value="Billing" checked> Billing</label>
+      <label><input type="checkbox" class="stPerm" value="Khata"> Khata</label>
+      <label><input type="checkbox" class="stPerm" value="Stock"> Stock</label>
+      <label><input type="checkbox" class="stPerm" value="Reports"> Reports</label>
+      <label><input type="checkbox" class="stPerm" value="Settings"> Settings</label>
+     </div>
+    </div>
+   </div>
+   <div class="actions"><button onclick="addStaff()">Add Staff</button></div>
+  </div>
+  <div class="card">
+   <h3>Staff List</h3>
+   <div class="tablewrap">
+    <table><thead><tr><th>Name</th><th>User ID</th><th>Role</th><th>Permissions</th><th>Action</th></tr></thead><tbody id="staffBody"></tbody></table>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- MULTI-SHOP -->
+<section class="page" id="shops">
+ <div class="heading"><div><h2>Multi-Shop Management</h2><div class="sub">Ek device par alag shop workspaces</div></div></div>
+ <div class="notice">Har shop ka data is browser ke local storage mein alag rakha jata hai. Multiple devices par shared data ke liye Supabase/backend connection chahiye.</div>
+ <div class="card" style="margin-bottom:16px">
+   <h3>Current Shop Settings</h3>
+   <div class="formgrid">
+    <div class="field"><label>Shop Name</label><input id="setShopName"></div>
+    <div class="field"><label>Mobile Number</label><input id="setShopMobile"></div>
+    <div class="field full"><label>Shop Address</label><input id="setShopAddr"></div>
+    <div class="field"><label>GSTIN</label><input id="setShopGstin"></div>
+   </div>
+   <div class="actions"><button onclick="saveShopSettings()">Save Shop Settings</button></div>
+  </div>
+  <div class="two">
+  <div class="card">
+   <h3>Add New Shop</h3>
+   <div class="formgrid">
+    <div class="field"><label>Shop Name</label><input id="shName"></div>
+    <div class="field"><label>Shop Address</label><input id="shAddr"></div><div class="field"><label>Mobile Number</label><input id="shMobile"></div><div class="field"><label>GSTIN</label><input id="shGstin"></div>
+   </div>
+   <div class="actions"><button onclick="addShop()">Add Shop</button></div>
+  </div>
+  <div class="card">
+   <h3>Your Shops</h3>
+   <div id="shopsList"></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+   <h3>Super Admin – Shop Approval</h3>
+   <div class="notice warning">Standalone HTML mein approval sirf isi browser par local demo hai. Asli Super Admin security ke liye server login aur database permission zaroori hai.</div>
+   <div id="shopApprovals"></div>
+  </div>
+ </div>
+</section>
+
+</div>
+</main>
+</div>
+
+<!-- BILL DETAILS MODAL -->
+<div class="modal" id="billModal">
+ <div class="modalbox">
+  <div class="heading" style="margin-bottom:10px"><h3 style="margin:0">Bill Details</h3><button class="ghost small" onclick="document.getElementById('billModal').classList.remove('open')">Close</button></div>
+  <div id="billModalContent"></div>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let shops = JSON.parse(localStorage.getItem('dbp_shops') || '[{"id":"main","name":"Main Shop","addr":"Local Store"}]');
+let currentShop = localStorage.getItem('dbp_curr_shop') || 'main';
+let db = {};
+let editingSaleId = null;
+
+function loadDB() {
+  const raw = localStorage.getItem('dbp_data_' + currentShop);
+  db = raw ? JSON.parse(raw) : { sales: [], purchases: [], khata: [], expenses: [], barcodes: [], staff: [], products: [] }; db.products = db.products || [];
+  const s = shops.find(x => x.id === currentShop) || shops[0];
+  document.getElementById('shopBadge').textContent = s.name;
+}
+
+function saveDB() {
+  localStorage.setItem('dbp_data_' + currentShop, JSON.stringify(db));
+  refreshAll();
+}
+
+// Existing customer suggestions for sale billing
+function renderCustomerOptions() {
+  const list = document.getElementById('customerOptions');
+  if (!list) return;
+  const customers = new Map();
+  (db.sales || []).forEach(b => {
+    const name = (b.customer || '').trim();
+    if (name && name !== 'Walk-in Customer') customers.set(name.toLowerCase(), { name, mobile: b.mobile || '' });
+  });
+  (db.khata || []).forEach(k => {
+    const name = (k.name || '').trim();
+    if (name && !customers.has(name.toLowerCase())) customers.set(name.toLowerCase(), { name, mobile: k.mobile || '' });
+    else if (name && k.mobile && !customers.get(name.toLowerCase()).mobile) customers.get(name.toLowerCase()).mobile = k.mobile;
+  });
+  list.innerHTML = [...customers.values()].sort((a,b) => a.name.localeCompare(b.name)).map(c =>
+    `<option value="${String(c.name).replace(/&/g,'&amp;').replace(/\"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}"></option>`
+  ).join('');
+}
+
+function suggestCustomer(value) {
+  const name = (value || '').trim().toLowerCase();
+  if (!name) return;
+  const matches = [...(db.sales || []).map(b => ({ name: b.customer || '', mobile: b.mobile || '' })), ...(db.khata || []).map(k => ({ name: k.name || '', mobile: k.mobile || '' }))];
+  const match = matches.find(c => c.name.trim().toLowerCase() === name && c.mobile);
+  const mobileInput = document.getElementById('sMob');
+  if (match && mobileInput && !mobileInput.value.trim()) mobileInput.value = match.mobile;
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  setTimeout(() => t.style.display = 'none', 2500);
+}
+
+// Navigation
+document.querySelectorAll('.nav button').forEach(btn => {
+  btn.addEventListener('click', () => goPage(btn.dataset.page));
+});
+
+function goPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const activeBtn = document.querySelector(`.nav button[data-page="${id}"]`);
+  if (activeBtn) {
+    activeBtn.classList.add('active');
+    document.getElementById('pageTitle').textContent = activeBtn.textContent.replace(/^.\s/, '');
+  }
+  refreshAll();
+}
+
+
+function makeBarcode(){let c;do{c='DB'+Date.now().toString().slice(-8)+Math.floor(Math.random()*90+10)}while(db.products.some(p=>p.barcode===c));return c}
+function toggleProductGST(){document.getElementById('prGstWrap').style.display=document.getElementById('prTaxType').value==='GST'?'flex':'none'}
+function toggleBillGST(id){document.getElementById(id==='sType'?'sGstinWrap':'pGstinWrap').style.display=document.getElementById(id).value==='GST'?'flex':'none'}
+function resetProductForm(){['editProductId','prName','prBarcode'].forEach(x=>document.getElementById(x).value='');['prPurchase','prSelling','prMrp','prDiscount'].forEach(x=>document.getElementById(x).value=0);document.getElementById('prTaxType').value='Non-GST';document.getElementById('prGst').value='0';toggleProductGST();document.getElementById('productFormTitle').textContent='Product Details'}
+function saveProduct(){const id=document.getElementById('editProductId').value,name=document.getElementById('prName').value.trim();if(!name)return toast('Product name zaroori hai');let barcode=document.getElementById('prBarcode').value.trim()||makeBarcode();if(db.products.some(p=>(p.barcode||'').toLowerCase()===barcode.toLowerCase()&&p.id!==id))return toast('Barcode already used');const p={id:id||'PRD-'+Date.now(),name,barcode,purchasePrice:+document.getElementById('prPurchase').value||0,sellingPrice:+document.getElementById('prSelling').value||0,mrp:+document.getElementById('prMrp').value||0,discount:+document.getElementById('prDiscount').value||0,taxType:document.getElementById('prTaxType').value,gstRate:document.getElementById('prTaxType').value==='GST'?+document.getElementById('prGst').value:0};const n=db.products.findIndex(x=>x.id===id);if(n<0)db.products.unshift(p);else db.products[n]=p;resetProductForm();saveDB();refreshAll();toast('Product saved')}
+function renderProducts(){const q=(document.getElementById('productSearch')?.value||'').toLowerCase(),a=db.products.filter(p=>p.name.toLowerCase().includes(q)||(p.barcode||'').toLowerCase().includes(q));document.getElementById('productsBody').innerHTML=a.length?a.map(p=>`<tr><td>${p.name}</td><td>₹${p.purchasePrice}</td><td>₹${p.sellingPrice}</td><td>₹${Number(p.mrp)||Number(p.sellingPrice)||0}</td><td>₹${p.discount}</td><td>${p.taxType} ${p.gstRate||0}%</td><td>${p.barcode}</td><td><button class="secondary small" onclick="editProduct('${p.id}')">Edit</button></td></tr>`).join(''):'<tr><td colspan="8" class="empty">No products saved</td></tr>';let d=document.getElementById('productOptions');if(!d){d=document.createElement('datalist');d.id='productOptions';document.body.appendChild(d)}d.innerHTML=db.products.map(p=>`<option value="${String(p.name).replace(/&/g,'&amp;').replace(/\"/g,'&quot;')}" label="${String(p.barcode||'').replace(/&/g,'&amp;').replace(/\"/g,'&quot;')}"></option><option value="${String(p.barcode||'').replace(/&/g,'&amp;').replace(/\"/g,'&quot;')}" label="${String(p.name).replace(/&/g,'&amp;').replace(/\"/g,'&quot;')}"></option>`).join('')}
+function editProduct(id){const p=db.products.find(x=>x.id===id);if(!p)return;document.getElementById('editProductId').value=p.id;document.getElementById('prName').value=p.name;document.getElementById('prBarcode').value=p.barcode;document.getElementById('prPurchase').value=p.purchasePrice;document.getElementById('prSelling').value=p.sellingPrice;document.getElementById('prMrp').value=Number(p.mrp)||Number(p.sellingPrice)||0;document.getElementById('prDiscount').value=p.discount;document.getElementById('prTaxType').value=p.taxType;document.getElementById('prGst').value=p.gstRate;toggleProductGST();goPage('products')}
+function findProduct(v){v=(v||'').trim().toLowerCase();if(!v)return null;return db.products.find(p=>(p.name||'').trim().toLowerCase()===v||(p.barcode||'').trim().toLowerCase()===v)}
+function fillProductRow(el){const row=el.closest('.item-row'),box=row.parentElement.id,p=findProduct(el.value)||findProduct(row.querySelector('.p-barcode')?.value);if(!p)return;row.querySelector('.p-name').value=p.name;row.querySelector('.p-barcode').value=p.barcode||'';row.querySelector('.p-rate').value=box==='saleItems'?p.sellingPrice:p.purchasePrice;row.querySelector('.p-cost').value=box==='saleItems'?(Number(p.mrp)||Number(p.sellingPrice)||0):p.purchasePrice;(box==='saleItems'?calcSale:calcPurchase)()}
+
+// Item Rows for Sale & Purchase
+function addItemRow(containerId) {
+  const box = document.getElementById(containerId);
+  const isSale = containerId === 'saleItems';
+  const row = document.createElement('div');
+  row.className = 'item-row';
+  row.innerHTML = `
+    <div class="item-name"><label>Product Name</label><input class="p-name" list="productOptions" placeholder="Search product" oninput="fillProductRow(this)"></div>
+    <div><label>Qty</label><input type="number" class="p-qty" value="1" min="1" oninput="${isSale ? 'calcSale()' : 'calcPurchase()'}"></div>
+    <div><label>Rate (₹)</label><input type="number" class="p-rate" value="0" oninput="${isSale ? 'calcSale()' : 'calcPurchase()'}"></div>
+    <div><label>${isSale ? 'MRP (₹)' : 'Cost (₹)'}</label><input type="number" class="p-cost" value="0" oninput="${isSale ? 'calcSale()' : 'calcPurchase()'}"></div><div><label>Barcode</label><input class="p-barcode" placeholder="Scan / enter" oninput="fillProductRow(this)"></div>
+    <button type="button" class="danger" onclick="this.parentElement.remove();${isSale ? 'calcSale()' : 'calcPurchase()'}">✕</button>
+  `;
+  box.appendChild(row);
+}
+
+function getItems(containerId) {
+  const rows = document.querySelectorAll(`#${containerId} .item-row`);
+  const list = [];
+  rows.forEach(r => {
+    const name = r.querySelector('.p-name').value.trim();
+    const qty = Number(r.querySelector('.p-qty').value) || 0;
+    const rate = Number(r.querySelector('.p-rate').value) || 0;
+    const cost = Number(r.querySelector('.p-cost').value) || 0;
+    const barcode = r.querySelector('.p-barcode')?.value || ''; const product=findProduct(name)||findProduct(barcode);
+    const isSale = containerId === 'saleItems';
+    const actualCost = isSale ? (product ? (Number(product.purchasePrice) || 0) : cost) : cost;
+    if (name && qty > 0) list.push({ name, qty, rate, cost:actualCost, mrp:isSale?cost:undefined, barcode, productId:product?.id||null, total: qty * rate });
+  });
+  return list;
+}
+
+function money2(value) { return Math.round((Number(value) || 0) * 100) / 100; }
+function safeAmount(value) { const n = Number(value); return Number.isFinite(n) ? Math.max(0, n) : 0; }
+function fmtMoney(value) { return '₹' + money2(value).toFixed(2); }
+
+function calcSale() {
+  const items = getItems('saleItems').map(item => ({ ...item, qty: safeAmount(item.qty), rate: safeAmount(item.rate), total: money2(safeAmount(item.qty) * safeAmount(item.rate)) }));
+  const sub = money2(items.reduce((sum, item) => sum + item.total, 0));
+  const requestedDisc = safeAmount(document.getElementById('sDisc').value);
+  const disc = money2(Math.min(requestedDisc, sub));
+  const isGst = document.getElementById('sType').value === 'GST';
+  const gstRate = isGst ? Math.min(100, safeAmount(document.getElementById('sGst').value)) : 0;
+  const taxable = money2(Math.max(0, sub - disc));
+  const gstAmount = money2(taxable * gstRate / 100);
+  const cgst = money2(gstAmount / 2);
+  const sgst = money2(gstAmount - cgst);
+  const total = money2(taxable + gstAmount);
+  document.getElementById('sTotal').textContent = fmtMoney(total);
+  document.getElementById('sBreakdown').innerHTML = `Subtotal: ${fmtMoney(sub)} | Discount: -${fmtMoney(disc)} | Taxable: ${fmtMoney(taxable)}<br>${isGst ? `GST ${gstRate}%: ${fmtMoney(gstAmount)} (CGST ${fmtMoney(cgst)} + SGST ${fmtMoney(sgst)})` : 'Non-GST Bill: GST ₹0.00'}`;
+  return { items, sub, disc, isGst, gstRate, taxable, gstAmount, cgst, sgst, extra: 0, total };
+}
+
+function saveSale(shareWA) {
+  const cust = document.getElementById('sCust').value.trim() || 'Walk-in Customer';
+  const mob = document.getElementById('sMob').value.trim();
+  const status = document.getElementById('sStatus').value;
+  const calc = calcSale();
+  if (!calc.items.length) return toast('Kam se kam 1 product add karein');
+
+  const bill = {
+    id: editingSaleId || ('INV-' + (1001 + db.sales.length)),
+    customer: cust,
+    mobile: mob,
+    date: new Date().toLocaleDateString('en-IN'),
+    items: calc.items,
+    subTotal: calc.sub,
+    discount: calc.disc,
+    taxable: calc.taxable,
+    gstRate: calc.gstRate,
+    gstAmount: calc.gstAmount,
+    cgst: calc.cgst,
+    sgst: calc.sgst,
+    billType: document.getElementById("sType").value,
+    gstin: document.getElementById("sGstin").value.trim(),
+    total: calc.total,
+    status: status
+  };
+  if (editingSaleId) {
+    const existingIndex = db.sales.findIndex(x => x.id === editingSaleId);
+    if (existingIndex >= 0) db.sales[existingIndex] = { ...db.sales[existingIndex], ...bill, id: editingSaleId };
+    else db.sales.unshift(bill);
+  } else db.sales.unshift(bill);
+  editingSaleId = null;
+
+  // Keep the linked khata entry in sync when an existing bill is edited.
+  db.khata = (db.khata || []).filter(k => k.note !== 'Bill ' + bill.id);
+  if (status === 'Khata / Udhaar') {
+    db.khata.unshift({ id: Date.now(), name: cust, mobile: mob, type: 'udhaar', amount: calc.total, note: 'Bill ' + bill.id, date: bill.date });
+  }
+  saveDB();
+  toast('Sale Bill Saved!');
+  if (shareWA) sendWhatsApp(bill, 'Sale');
+  resetSaleForm();
+}
+
+function resetSaleForm() {
+  editingSaleId = null;
+  document.getElementById('sCust').value = '';
+  document.getElementById('sMob').value = '';
+  document.getElementById('sDisc').value = '0';
+  document.getElementById('saleItems').innerHTML = '';
+  addItemRow('saleItems');
+  calcSale();
+}
+
+function calcPurchase() {
+  const items = getItems('purchaseItems').map(item => ({ ...item, qty: safeAmount(item.qty), rate: safeAmount(item.rate), total: money2(safeAmount(item.qty) * safeAmount(item.rate)) }));
+  const sub = money2(items.reduce((sum, item) => sum + item.total, 0));
+  const extra = safeAmount(document.getElementById('pExtra').value);
+  const requestedDisc = safeAmount(document.getElementById('pDisc').value);
+  const disc = money2(Math.min(requestedDisc, sub + extra));
+  const isGst = document.getElementById('pType').value === 'GST';
+  const gstRate = isGst ? Math.min(100, safeAmount(document.getElementById('pGst').value)) : 0;
+  const taxable = money2(Math.max(0, sub + extra - disc));
+  const gstAmount = money2(taxable * gstRate / 100);
+  const cgst = money2(gstAmount / 2);
+  const sgst = money2(gstAmount - cgst);
+  const total = money2(taxable + gstAmount);
+  document.getElementById('pTotal').textContent = fmtMoney(total);
+  document.getElementById('pBreakdown').innerHTML = `Subtotal: ${fmtMoney(sub)} | Extra: ${fmtMoney(extra)} | Discount: -${fmtMoney(disc)} | Taxable: ${fmtMoney(taxable)}<br>${isGst ? `GST ${gstRate}%: ${fmtMoney(gstAmount)} (CGST ${fmtMoney(cgst)} + SGST ${fmtMoney(sgst)})` : 'Non-GST Purchase: GST ₹0.00'}`;
+  return { items, sub, extra: money2(extra), disc, isGst, gstRate, taxable, gstAmount, cgst, sgst, total };
+}
+
+function savePurchase(shareWA) {
+  const supp = document.getElementById('pSupp').value.trim() || 'Local Supplier';
+  const mob = document.getElementById('pMob').value.trim();
+  const status = document.getElementById('pStatus').value;
+  const calc = calcPurchase();
+  if (!calc.items.length) return toast('Kam se kam 1 product add karein');
+
+  const bill = {
+    id: 'PUR-' + (1001 + db.purchases.length),
+    supplier: supp,
+    mobile: mob,
+    date: new Date().toLocaleDateString('en-IN'),
+    items: calc.items,
+    subTotal: calc.sub,
+    extra: calc.extra,
+    discount: calc.disc,
+    taxable: calc.taxable,
+    gstRate: calc.gstRate,
+    gstAmount: calc.gstAmount,
+    cgst: calc.cgst,
+    sgst: calc.sgst,
+    billType: document.getElementById("pType").value,
+    gstin: document.getElementById("pGstin").value.trim(),
+    total: calc.total,
+    status: status
+  };
+  db.purchases.unshift(bill);
+  saveDB();
+  toast('Purchase Bill Saved!');
+  if (shareWA) sendWhatsApp(bill, 'Purchase');
+  resetPurchaseForm();
+}
+
+function resetPurchaseForm() {
+  document.getElementById('pSupp').value = '';
+  document.getElementById('pMob').value = '';
+  document.getElementById('pExtra').value = '0';
+  document.getElementById('pDisc').value = '0';
+  document.getElementById('purchaseItems').innerHTML = '';
+  addItemRow('purchaseItems');
+  calcPurchase();
+}
+
+function sendWhatsApp(bill, type) {
+  const party = bill.customer || bill.supplier;
+  const itemsTxt = bill.items.map(i => `${i.name} (${i.qty} x ₹${i.rate}) = ₹${i.total}`).join('%0A');
+  const subTotal = money2(bill.subTotal ?? (bill.items || []).reduce((sum, item) => sum + (Number(item.total) || 0), 0));
+  const extra = money2(bill.extra || 0);
+  const discount = money2(bill.discount || 0);
+  const gstAmount = money2(bill.gstAmount ?? ((bill.billType === 'GST') ? Math.max(0, subTotal + extra - discount) * (Number(bill.gstRate) || 0) / 100 : 0));
+  const msg = `*${type} Bill: ${bill.id}*%0AParty: ${party}%0ADate: ${bill.date}%0A----------------%0A${itemsTxt}%0ASubtotal: ₹${subTotal.toFixed(2)}%0AExtra: ₹${extra.toFixed(2)}%0ADiscount: -₹${discount.toFixed(2)}%0AGST: ₹${gstAmount.toFixed(2)}%0A----------------%0A*Grand Total: ₹${money2(bill.total).toFixed(2)}*%0AStatus: ${bill.status}`;
+  let phone = (bill.mobile || '').replace(/\D/g, '');
+  if (!phone) {
+    phone = (prompt('WhatsApp mobile number country code ke saath daalein (jaise 919876543210):') || '').replace(/\D/g, '');
+    if (!phone) return toast('WhatsApp number nahi diya gaya');
+  }
+  if (phone.length < 10) return toast('Sahi WhatsApp number daalein');
+  window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+}
+
+function viewBill(type, idx) {
+  const bill = type === 'sale' ? db.sales[idx] : db.purchases[idx];
+  if (!bill) return;
+  const rows = bill.items.map(i => `<tr><td>${i.name}</td><td>${i.qty}</td><td>₹${i.rate}</td><td>₹${i.total}</td></tr>`).join('');
+  const subTotal = money2(bill.subTotal ?? (bill.items || []).reduce((sum, item) => sum + (Number(item.total) || 0), 0));
+  const extra = money2(bill.extra || 0);
+  const discount = money2(bill.discount || 0);
+  const taxable = money2(bill.taxable ?? Math.max(0, subTotal + extra - discount));
+  const gstAmount = money2(bill.gstAmount ?? (bill.billType === 'GST' ? taxable * (Number(bill.gstRate) || 0) / 100 : 0));
+  const cgst = money2(bill.cgst ?? gstAmount / 2);
+  const sgst = money2(bill.sgst ?? (gstAmount - cgst));
+  document.getElementById('billModalContent').innerHTML = `
+    <p><strong>Bill No:</strong> ${bill.id} | <strong>Date:</strong> ${bill.date}</p>
+    <p><strong>Party:</strong> ${bill.customer || bill.supplier} (${bill.mobile || 'No Mobile'})</p>
+    <table><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Total</th></tr></thead><tbody>${rows}</tbody></table>
+    <div style="margin-top:12px;text-align:right">
+      <div>Subtotal: ${fmtMoney(subTotal)}</div>
+      ${extra ? `<div>Extra Charges: ${fmtMoney(extra)}</div>` : ''}
+      <div>Discount: -${fmtMoney(discount)}</div>
+      <div>Taxable Amount: ${fmtMoney(taxable)}</div>
+      ${bill.billType === 'GST' ? `<div>GST (${Number(bill.gstRate)||0}%): ${fmtMoney(gstAmount)}</div><div>CGST: ${fmtMoney(cgst)} | SGST: ${fmtMoney(sgst)}</div>` : '<div>GST: ₹0.00 (Non-GST)</div>'}
+      <h3 style="margin-top:8px">Grand Total: ${fmtMoney(bill.total)} (${bill.status})</h3>
+    </div>
+    <div class="actions"><button onclick="window.print()">Print Bill</button><button class="secondary" onclick='sendWhatsApp(${JSON.stringify(bill)}, "${type === 'sale' ? 'Sale' : 'Purchase'}")'>WhatsApp Share</button></div>
+  `;
+  document.getElementById('billModal').classList.add('open');
+}
+
+// Render Saved Sales (Filtered by Search Bar)
+function renderSavedSales() {
+  const q = (document.getElementById('searchSavedSales')?.value || '').toLowerCase().trim();
+  const tbody = document.getElementById('savedSalesBody');
+  if (!tbody) return;
+  const filtered = (db.sales || []).map((b, i) => ({ b, i })).filter(({ b }) => {
+    const prods = (b.items || []).map(x => `${x.name || ''} ${x.barcode || ''}`).join(' ').toLowerCase();
+    return String(b.id || '').toLowerCase().includes(q) ||
+      String(b.customer || '').toLowerCase().includes(q) ||
+      prods.includes(q) ||
+      String(b.status || '').toLowerCase().includes(q) ||
+      String(b.date || '').includes(q);
+  });
+  if (!filtered.length) {
+    tbody.innerHTML = '<tr><td colspan="7" class="empty">Koi matching sale bill nahi mila.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = filtered.map(({ b, i }) => {
+    const prodSummary = (b.items || []).map(x => `${x.name || ''} (${x.qty || 0})`).join(', ');
+    return `<tr>
+      <td><strong>${b.id || ''}</strong></td>
+      <td>${b.customer || ''}</td>
+      <td>${prodSummary}</td>
+      <td>${b.date || ''}</td>
+      <td><strong>${fmtMoney(b.total)}</strong></td>
+      <td><span class="tag ${b.status === 'Paid' ? 'green' : 'red'}">${b.status || ''}</span></td>
+      <td>
+        <button type="button" class="ghost small" onclick='viewBillById("sale", ${JSON.stringify(String(b.id))})'>View</button>
+        <button type="button" class="secondary small" onclick='editSaleBill(${JSON.stringify(String(b.id))})'>Edit</button>
+        <button type="button" class="secondary small" onclick='shareSaleById(${JSON.stringify(String(b.id))})'>WhatsApp Share</button>
+        <button type="button" class="danger small" onclick="if(confirm('Is sale bill ko delete karna hai?')){db.sales.splice(${i},1);saveDB();renderSavedSales();}">Del</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+// Render Saved Purchases (Filtered by Search Bar)
+function renderSavedPurchases() {
+  const q = (document.getElementById('searchSavedPurchases')?.value || '').toLowerCase().trim();
+  const tbody = document.getElementById('savedPurchasesBody');
+  const filtered = db.purchases.map((b, i) => ({ b, i })).filter(({ b }) => {
+    const prods = b.items.map(x => `${x.name} ${x.barcode||''}`).join(' ').toLowerCase();
+    return b.id.toLowerCase().includes(q) || b.supplier.toLowerCase().includes(q) || prods.includes(q) || b.status.toLowerCase().includes(q) || b.date.includes(q);
+  });
+
+  if (!filtered.length) {
+    tbody.innerHTML = '<tr><td colspan="7" class="empty">Koi matching purchase bill nahi mila.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = filtered.map(({ b, i }) => {
+    const prodSummary = b.items.map(x => `${x.name} (${x.qty})`).join(', ');
+    return `<tr>
+      <td><strong>${b.id}</strong></td>
+      <td>${b.supplier}</td>
+      <td>${prodSummary}</td>
+      <td>${b.date}</td>
+      <td><strong>₹${b.total}</strong></td>
+      <td><span class="tag ${b.status === 'Paid' ? 'green' : 'red'}">${b.status}</span></td>
+      <td>
+        <button class="ghost small" onclick="viewBill('purchase', ${i})">View</button>
+        <button class="secondary small" onclick='sendWhatsApp(${JSON.stringify(b)}, "Purchase")'>WA</button>
+        <button class="danger small" onclick="db.purchases.splice(${i},1);saveDB()">Del</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+// Khata Management
+function saveKhata() {
+  const name = document.getElementById('kName').value.trim();
+  const mobile = document.getElementById('kMob').value.trim();
+  const type = document.getElementById('kType').value;
+  const amount = Number(document.getElementById('kAmt').value) || 0;
+  const note = document.getElementById('kNote').value.trim();
+  if (!name || amount <= 0) return toast('Customer name aur valid amount enter karein');
+
+  db.khata.unshift({ id: Date.now(), name, mobile, type, amount, note, date: new Date().toLocaleDateString('en-IN') });
+  document.getElementById('kName').value = '';
+  document.getElementById('kMob').value = '';
+  document.getElementById('kAmt').value = '';
+  document.getElementById('kNote').value = '';
+  saveDB();
+  toast('Khata entry saved!');
+}
+
+function renderKhata() {
+  const map = {};
+  db.khata.forEach(k => {
+    if (!map[k.name]) map[k.name] = { name: k.name, mobile: k.mobile, due: 0, count: 0 };
+    map[k.name].due += (k.type === 'udhaar' ? k.amount : -k.amount);
+    map[k.name].count++;
+    if (k.mobile) map[k.name].mobile = k.mobile;
+  });
+  const list = Object.values(map);
+  const totalDue = list.reduce((a, b) => a + Math.max(0, b.due), 0);
+  document.getElementById('kTotal').textContent = '₹' + totalDue;
+  document.getElementById('kCount').textContent = list.length;
+
+  const tbody = document.getElementById('khataBody');
+  if (!list.length) {
+    tbody.innerHTML = '<tr><td colspan="5" class="empty">Koi khata record nahi hai.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = list.map(c => `<tr>
+    <td><button class="ghost small" onclick="openCustDetail(${JSON.stringify(c.name)})">${c.name}</button></td>
+    <td>${c.mobile || '-'}</td>
+    <td class="${c.due > 0 ? 'loss' : 'profit'}"><strong>₹${c.due}</strong></td>
+    <td>${c.count}</td>
+    <td><button class="secondary small" onclick="document.getElementById('kName').value='${c.name}';document.getElementById('kMob').value='${c.mobile || ''}';document.getElementById('kType').value='jama'">Settle</button></td>
+  </tr>`).join('');
+}
+
+// Customer Ledger (Filtered by Search Bar)
+function renderCustomerLedger() {
+  const q = (document.getElementById('searchCustomerLedger')?.value || '').toLowerCase().trim();
+  const map = {};
+  db.sales.forEach(s => {
+    if (!map[s.customer]) map[s.customer] = { name: s.customer, mobile: s.mobile, bills: 0, paid: 0, due: 0 };
+    map[s.customer].bills++;
+    if (s.mobile) map[s.customer].mobile = s.mobile;
+    if (s.status === 'Paid') map[s.customer].paid += s.total;
+    else map[s.customer].due += s.total;
+  });
+
+  const filtered = Object.values(map).filter(c => c.name.toLowerCase().includes(q) || (c.mobile || '').toLowerCase().includes(q));
+  const tbody = document.getElementById('custLedgerBody');
+  if (!filtered.length) {
+    tbody.innerHTML = '<tr><td colspan="6" class="empty">Koi customer record nahi mila.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = filtered.map(c => `<tr>
+    <td><strong>${c.name}</strong></td>
+    <td>${c.mobile || '-'}</td>
+    <td>${c.bills}</td>
+    <td class="profit">₹${c.paid}</td>
+    <td class="${c.due > 0 ? 'loss' : ''}"><strong>₹${c.due}</strong></td>
+    <td><button class="secondary small" onclick="openCustDetail('${c.name.replace(/'/g, "\'")}')">Details</button></td>
+  </tr>`).join('');
+}
+
+function openCustDetail(name) {
+  const bills = db.sales.filter(s => s.customer === name);
+  document.getElementById('custDetailCard').style.display = 'block';
+  document.getElementById('custDetailBody').innerHTML = bills.length ? bills.map(b => `<tr>
+    <td>${b.customer}</td>
+    <td><strong>${b.id}</strong></td>
+    <td>${b.date}</td>
+    <td>₹${b.status === 'Paid' ? b.total : 0}</td>
+    <td>₹${b.status !== 'Paid' ? b.total : 0}</td>
+    <td>
+      <button class="ghost small" onclick='viewBillById("sale", ${JSON.stringify(b.id)})'>View</button>
+      <button class="secondary small" onclick='shareSaleById(${JSON.stringify(b.id)})'>WhatsApp Share</button>
+      <button class="secondary small" onclick='editSaleBill(${JSON.stringify(b.id)})'>Edit Bill</button>
+      <button class="ghost small" onclick="markSalePaid(${JSON.stringify(b.id)})">Mark Paid</button>
+    </td>
+  </tr>`).join('') : '<tr><td colspan="6" class="empty">Is customer ka koi bill nahi mila.</td></tr>';
+  document.getElementById('custDetailCard').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function viewBillById(type, id) {
+  const bills = type === 'sale' ? (db.sales || []) : (db.purchases || []);
+  const index = bills.findIndex(b => String(b.id) === String(id));
+  if (index >= 0) viewBill(type, index);
+  else toast('Bill nahi mila');
+}
+function shareSaleById(id) {
+  const bill = (db.sales || []).find(b => String(b.id) === String(id));
+  if (bill) sendWhatsApp(bill, 'Sale');
+  else toast('Bill nahi mila');
+}
+function editSaleBill(id) {
+  const bill = db.sales.find(b => b.id === id);
+  if (!bill) return toast('Bill nahi mila');
+  editingSaleId = id;
+  document.getElementById('sCust').value = bill.customer || '';
+  document.getElementById('sMob').value = bill.mobile || '';
+  document.getElementById('sDisc').value = bill.discount || 0;
+  document.getElementById('sType').value = bill.billType || 'Non-GST';
+  document.getElementById('sGst').value = String(bill.gstRate || 0);
+  document.getElementById('sGstin').value = bill.gstin || '';
+  document.getElementById('sStatus').value = bill.status || 'Paid';
+  toggleBillGST('sType');
+  const box = document.getElementById('saleItems');
+  box.innerHTML = '';
+  (bill.items || []).forEach(item => {
+    addItemRow('saleItems');
+    const row = box.lastElementChild;
+    row.querySelector('.p-name').value = item.name || '';
+    row.querySelector('.p-qty').value = item.qty || 1;
+    row.querySelector('.p-rate').value = item.rate || 0;
+    row.querySelector('.p-cost').value = Number(item.mrp) || Number(item.cost) || 0;
+    row.querySelector('.p-barcode').value = item.barcode || '';
+  });
+  if (!(bill.items || []).length) addItemRow('saleItems');
+  calcSale();
+  goPage('billing');
+  toast('Bill edit mode mein khul gaya. Save karne par wahi bill update hoga.');
+}
+
+function markSalePaid(id) {
+  const b = db.sales.find(x => x.id === id);
+  if (b) { b.status = 'Paid'; saveDB(); openCustDetail(b.customer); toast('Marked as Paid'); }
+}
+
+// Party Ledger (Filtered by Search Bar)
+function renderPartyLedger() {
+  const q = (document.getElementById('searchPartyLedger')?.value || '').toLowerCase().trim();
+  const map = {};
+  db.purchases.forEach(p => {
+    if (!map[p.supplier]) map[p.supplier] = { name: p.supplier, mobile: p.mobile, bills: 0, paid: 0, due: 0 };
+    map[p.supplier].bills++;
+    if (p.mobile) map[p.supplier].mobile = p.mobile;
+    if (p.status === 'Paid') map[p.supplier].paid += p.total;
+    else map[p.supplier].due += p.total;
+  });
+
+  const filtered = Object.values(map).filter(p => p.name.toLowerCase().includes(q) || (p.mobile || '').toLowerCase().includes(q));
+  const tbody = document.getElementById('partyLedgerBody');
+  if (!filtered.length) {
+    tbody.innerHTML = '<tr><td colspan="6" class="empty">Koi party / supplier record nahi mila.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = filtered.map(p => `<tr>
+    <td><strong>${p.name}</strong></td>
+    <td>${p.mobile || '-'}</td>
+    <td>${p.bills}</td>
+    <td class="profit">₹${p.paid}</td>
+    <td class="${p.due > 0 ? 'loss' : ''}"><strong>₹${p.due}</strong></td>
+    <td><button class="secondary small" onclick="openPartyDetail('${p.name.replace(/'/g, "\'")}')">Details</button></td>
+  </tr>`).join('');
+}
+
+function openPartyDetail(name) {
+  const bills = db.purchases.filter(p => p.supplier === name);
+  document.getElementById('partyDetailCard').style.display = 'block';
+  document.getElementById('partyDetailBody').innerHTML = bills.map(b => `<tr>
+    <td>${b.supplier}</td>
+    <td><strong>${b.id}</strong></td>
+    <td>${b.date}</td>
+    <td>₹${b.status === 'Paid' ? b.total : 0}</td>
+    <td>₹${b.status !== 'Paid' ? b.total : 0}</td>
+    <td><button class="ghost small" onclick="markPurchasePaid('${b.id}')">Mark Paid</button></td>
+  </tr>`).join('');
+}
+
+function markPurchasePaid(id) {
+  const b = db.purchases.find(x => x.id === id);
+  if (b) { b.status = 'Paid'; saveDB(); openPartyDetail(b.supplier); toast('Marked as Paid'); }
+}
+
+// Product Ledger
+function renderProductLedger(){
+ const q=(document.getElementById('searchProductLedger')?.value||'').toLowerCase().trim();
+ let bought=0,sold=0,rows=[]; const events=[];
+ db.purchases.forEach(p=>(p.items||[]).forEach(i=>{const name=(i.name||'');if(!q||name.toLowerCase().includes(q)||(i.barcode||'').toLowerCase().includes(q)){bought+=Number(i.qty)||0;events.push({type:'Purchase',name,party:p.supplier||'—',customer:'—',bill:p.id,date:p.date,qty:i.qty,rate:i.rate,barcode:i.barcode||''})}}));
+ db.sales.forEach(b=>(b.items||[]).forEach(i=>{const name=(i.name||'');if(!q||name.toLowerCase().includes(q)||(i.barcode||'').toLowerCase().includes(q)){sold+=Number(i.qty)||0;events.push({type:'Sale',name,party:'—',customer:b.customer||'—',bill:b.id,date:b.date,qty:i.qty,rate:i.rate,barcode:i.barcode||''})}}));
+ events.sort((a,b)=>{const da=new Date(a.date.split('/').reverse().join('-')),dbb=new Date(b.date.split('/').reverse().join('-'));return da-dbb});
+ document.getElementById('plBought').textContent=bought;document.getElementById('plSold').textContent=sold;document.getElementById('plStock').textContent=bought-sold;
+ const product=db.products.find(p=>p.name.toLowerCase()===q||(p.barcode||'').toLowerCase()===q);
+ document.getElementById('productLedgerSummary').textContent=q?`Search: ${product?product.name:q} | Barcode: ${product?.barcode||'—'} | Purchase: ${bought} | Sold: ${sold} | Available stock (bills ke hisaab se): ${bought-sold}`:'Product name ya barcode se search karein. Har purchase mein supplier, date, bill aur quantity; har sale mein customer, date, bill aur quantity dikhegi.';
+ document.getElementById('productLedgerBody').innerHTML=events.length?events.map(e=>`<tr><td><span class="tag ${e.type==='Purchase'?'green':'red'}">${e.type}</span></td><td><strong>${e.name}</strong><div class="muted">${e.barcode||''}</div></td><td>${e.party}</td><td>${e.customer}</td><td>${e.bill}</td><td>${e.date}</td><td>${e.qty}</td><td>₹${e.rate}</td></tr>`).join(''):'<tr><td colspan="8" class="empty">Is product ki purchase/sale history nahi mili. Bill save hone ke baad history yahan dikhegi.</td></tr>';
+}
+
+// Barcode Scanner
+let stream = null;
+async function startScanner() {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+    document.getElementById('scannerBox').innerHTML = '<video id="scanVid" autoplay playsinline></video>';
+    document.getElementById('scanVid').srcObject = stream;
+    if ('BarcodeDetector' in window) {
+      const detector = new BarcodeDetector();
+      const loop = setInterval(async () => {
+        if (!stream) return clearInterval(loop);
+        const vid = document.getElementById('scanVid');
+        if (vid && vid.readyState === 4) {
+          const codes = await detector.detect(vid);
+          if (codes.length) {
+            document.getElementById('findBarcodeInput').value = codes[0].rawValue;
+            findBarcode();
+          }
+        }
+      }, 600);
+    }
+  } catch (e) {
+    toast('Camera access blocked ya unavailable hai');
+  }
+}
+
+function stopScanner() {
+  if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+  document.getElementById('scannerBox').innerHTML = '<div class="scaninner"><div class="ico">▦</div><strong>Camera Scanner</strong><div class="muted">Camera permission allow karein</div></div>';
+}
+
+function registerBarcode() {
+  const name = document.getElementById('regProdName').value.trim();
+  const code = document.getElementById('regProdCode').value.trim();
+  const price = Number(document.getElementById('regProdPrice').value) || 0;
+  if (!name || !code) return toast('Product name aur barcode enter karein');
+  db.barcodes.unshift({ name, code, price });
+  document.getElementById('regProdName').value = '';
+  document.getElementById('regProdCode').value = '';
+  document.getElementById('regProdPrice').value = '';
+  saveDB();
+  toast('Barcode registered!');
+}
+
+function findBarcode() {
+  const code = document.getElementById('findBarcodeInput').value.trim();
+  const product = findProduct(code);
+  const item = db.barcodes.find(b => (b.code||'').toLowerCase() === code.toLowerCase());
+  const found = product || item;
+  const price = product ? product.sellingPrice : (item?.sellingPrice ?? item?.price ?? 0);
+  const res = document.getElementById('barcodeResult');
+  res.innerHTML = found ? `<strong>Found:</strong> ${found.name} — Price: ₹${price}` : 'Is barcode se koi product registered nahi hai.';
+}
+
+// Profit & Loss
+function addExpensePrompt() {
+  const title = prompt('Expense ka naam (e.g. Shop Rent, Bijli Bill):');
+  if (!title) return;
+  const amount = Number(prompt('Amount (₹):')) || 0;
+  if (amount <= 0) return;
+  db.expenses.unshift({ date: new Date().toLocaleDateString('en-IN'), title, amount });
+  saveDB();
+  toast('Expense added!');
+}
+
+function renderProfit() {
+  const rev = db.sales.reduce((a, b) => a + b.total, 0);
+  let cost = 0;
+  db.sales.forEach(s => s.items.forEach(i => cost += (i.cost * i.qty)));
+  const exp = db.expenses.reduce((a, b) => a + b.amount, 0);
+  const net = rev - cost - exp;
+
+  document.getElementById('plRev').textContent = '₹' + rev;
+  document.getElementById('plCost').textContent = '₹' + cost;
+  document.getElementById('plExp').textContent = '₹' + exp;
+  document.getElementById('plNet').textContent = '₹' + net;
+
+  const tbody = document.getElementById('expenseBody');
+  tbody.innerHTML = db.expenses.length ? db.expenses.map((e, idx) => `<tr><td>${e.date}</td><td>${e.title}</td><td>₹${e.amount}</td><td><button class="danger small" onclick="db.expenses.splice(${idx},1);saveDB()">Del</button></td></tr>`).join('') : '<tr><td colspan="4" class="empty">Koi expense record nahi hai.</td></tr>';
+}
+
+// Staff Management
+function addStaff() {
+  const name = document.getElementById('stName').value.trim();
+  const id = document.getElementById('stId').value.trim();
+  const role = document.getElementById('stRole').value;
+  const perms = Array.from(document.querySelectorAll('.stPerm:checked')).map(c => c.value);
+  if (!name || !id) return toast('Staff name aur ID enter karein');
+  db.staff.unshift({ name, id, role, perms });
+  document.getElementById('stName').value = '';
+  document.getElementById('stId').value = '';
+  saveDB();
+  toast('Staff member added!');
+}
+
+function renderStaff() {
+  const tbody = document.getElementById('staffBody');
+  tbody.innerHTML = db.staff.length ? db.staff.map((s, idx) => `<tr><td><strong>${s.name}</strong></td><td>${s.id}</td><td>${s.role}</td><td>${s.perms.join(', ')}</td><td><button class="danger small" onclick="db.staff.splice(${idx},1);saveDB()">Remove</button></td></tr>`).join('') : '<tr><td colspan="5" class="empty">Koi staff member added nahi hai.</td></tr>';
+}
+
+// Multi-Shop
+function addShop() {
+  const name = document.getElementById('shName').value.trim();
+  const addr = document.getElementById('shAddr').value.trim();
+  if (!name) return toast('Shop name enter karein');
+  shops.push({ id:'shop_'+Date.now(),name,addr,mobile:document.getElementById('shMobile').value,gstin:document.getElementById('shGstin').value,approved:false });
+  localStorage.setItem('dbp_shops', JSON.stringify(shops));
+  document.getElementById('shName').value = '';
+  document.getElementById('shAddr').value = ''; document.getElementById('shMobile').value=''; document.getElementById('shGstin').value='';
+  renderShops();
+  toast('New shop added!');
+}
+
+function switchShop(id) {
+  const target=shops.find(x=>x.id===id); if(target&&target.approved===false)return toast('Waiting for Super Admin approval');
+  currentShop = id;
+  localStorage.setItem('dbp_curr_shop', id);
+  loadDB();
+  refreshAll();
+  toast('Shop switched!');
+}
+
+function saveShopSettings() {
+  const shop = shops.find(x => x.id === currentShop);
+  if (!shop) return;
+  const name = document.getElementById('setShopName').value.trim();
+  if (!name) return toast('Shop name enter karein');
+  shop.name = name;
+  shop.addr = document.getElementById('setShopAddr').value.trim();
+  shop.mobile = document.getElementById('setShopMobile').value.trim();
+  shop.gstin = document.getElementById('setShopGstin').value.trim();
+  localStorage.setItem('dbp_shops', JSON.stringify(shops));
+  document.getElementById('shopBadge').textContent = shop.name;
+  renderShops(); toast('Shop settings saved');
+}
+
+function approveShop(id) { const shop=shops.find(x=>x.id===id); if(!shop)return; shop.approved=true; localStorage.setItem('dbp_shops',JSON.stringify(shops)); renderShops(); toast('Shop approved in this browser demo'); }
+
+function renderShops() {
+  const activeShop = shops.find(x => x.id === currentShop) || shops[0];
+  if (activeShop) {
+    document.getElementById('setShopName').value = activeShop.name || '';
+    document.getElementById('setShopAddr').value = activeShop.addr || '';
+    document.getElementById('setShopMobile').value = activeShop.mobile || '';
+    document.getElementById('setShopGstin').value = activeShop.gstin || '';
+  }
+  document.getElementById('shopsList').innerHTML = shops.map(s => `
+    <div class="shoprow">
+      <div><strong>${s.name}</strong><div class="muted" style="font-size:12px">${s.addr || 'No address'} · ${s.mobile||'No mobile'} · ${s.gstin||'No GSTIN'}</div><div class="muted">${s.approved===false?'Approval pending':'Approved'}</div></div>
+      <div>${s.id === currentShop ? '<span class="tag green">Active</span>' : `<button class="secondary small" onclick="switchShop('${s.id}')">Switch</button>`}</div>
+    </div>
+  `).join('');
+  const pending=shops.filter(s=>s.approved===false); const approval=document.getElementById('shopApprovals'); if(approval) approval.innerHTML=pending.length?pending.map(s=>`<div class="shoprow"><div><strong>${s.name}</strong><div class="muted">${s.addr||''} · ${s.mobile||''} · ${s.gstin||''}</div></div><button class="secondary small" onclick="approveShop('${s.id}')">Approve (local demo)</button></div>`).join(''):'<div class="muted">Koi pending shop approval nahi hai.</div>';
+}
+
+// Dashboard & Export
+function renderDashboard() {
+  const salesTotal = db.sales.reduce((a, b) => a + b.total, 0);
+  const khataDue = db.khata.reduce((a, b) => a + (b.type === 'udhaar' ? b.amount : -b.amount), 0);
+  const expTotal = db.expenses.reduce((a, b) => a + b.amount, 0);
+  let cost = 0;
+  db.sales.forEach(s => s.items.forEach(i => cost += (i.cost * i.qty)));
+
+  document.getElementById('mSales').textContent = '₹' + salesTotal;
+  document.getElementById('mDue').textContent = '₹' + Math.max(0, khataDue);
+  document.getElementById('mExp').textContent = '₹' + expTotal;
+  document.getElementById('mProfit').textContent = '₹' + (salesTotal - cost - expTotal);
+
+  const recent = db.sales.slice(0, 5);
+  document.getElementById('recentBillsBody').innerHTML = recent.length ? recent.map((b, i) => `<tr><td><strong>${b.id}</strong></td><td>${b.customer}</td><td>${b.date}</td><td>₹${b.total}</td><td><button class="ghost small" onclick="viewBill('sale', ${i})">View</button></td></tr>`).join('') : '<tr><td colspan="5" class="empty">Abhi tak koi bill nahi bana.</td></tr>';
+}
+
+function exportData() {
+  const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `dukaan-backup-${currentShop}-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+}
+
+function refreshAll() {
+  renderCustomerOptions();
+  renderProducts();
+  renderDashboard();
+  renderSavedSales();
+  renderSavedPurchases();
+  renderKhata();
+  renderCustomerLedger();
+  renderPartyLedger();
+  renderProductLedger();
+  renderProfit();
+  renderStaff();
+  renderShops();
+}
+
+// Init
+window.addEventListener('online', () => { document.getElementById('netState').textContent = '● Online'; document.getElementById('netState').classList.remove('off'); });
+window.addEventListener('offline', () => { document.getElementById('netState').textContent = '● Offline'; document.getElementById('netState').classList.add('off'); });
+
+loadDB();
+addItemRow('saleItems');
+addItemRow('purchaseItems');
+toggleProductGST();toggleBillGST('sType');toggleBillGST('pType');
+refreshAll();
+</script>
+</body>
+</html>
